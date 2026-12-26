@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123a55">
+<title>Right Move Storage – Aldine | Storage Finder</title>
+<style>
+:root{--navy:#14374d;--navy2:#0b2639;--blue:#007fb4;--bright:#009bd1;--pale:#eaf5f9;--text:#183348;--muted:#597184;--line:#d9e6ed;--paper:#f5f8f9;--white:#fff;--green:#1f7454;--shadow:0 14px 40px #15374d13;--radius:24px;--gold:#ffbd72;font-family:Segoe UI,Arial,sans-serif;font-synthesis:none;color:var(--text);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #57c7ed;outline-offset:4px}button{border:0}button, input{border-radius:16px}a{color:inherit}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em}h1{font-size:clamp(2.5rem,4.75vw,5rem);line-height:1.06}h2{font-size:clamp(1.95rem,3.6vw,3.35rem);line-height:1.1}h3{font-size:1.3rem}.muted{color:var(--muted)}.small{font-size:.86rem;line-height:1.4}.sr-only{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.hide{display:none!important}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;line-height:1.12;font-weight:750;letter-spacing:.01em}.brandMark{width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--blue);border-radius:14px;color:#fff;font-size:30px;font-weight:800;box-shadow:0 5px 18px #0080b525}.brandText{font-size:20px}.brandText small{font-size:12px;display:block;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;opacity:.8}
+#topbar{height:85px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,4vw,64px);background:#fff;border-bottom:1px solid var(--line);z-index:5;position:sticky;top:0}
+#topbar .brand{flex-shrink:0}.topactions{display:flex;align-items:center;gap:12px}.progress{display:flex;align-items:center;gap:5px;flex:1;max-width:210px}.progress span{height:5px;border-radius:20px;background:#dae5eb;flex:1}.progress span.on{background:var(--bright)}.quiet{background:#eff4f6;color:var(--navy);padding:12px 18px;font-weight:700;min-height:48px;border-radius:13px}.quiet:hover{background:#e0edf3}
+main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;flex:1;min-height:0}.page.active{display:flex;flex-direction:column;animation:enter .32s cubic-bezier(.19,.8,.3,1) both}.page:not(#home){padding:clamp(25px,4vw,53px) clamp(20px,5vw,76px) 30px;max-width:1450px;width:100%;margin:auto;justify-content:center}.pagehead{margin:0 0 28px;text-align:center}.pagehead p{font-size:clamp(1.02rem,1.65vw,1.25rem);margin-top:12px;color:var(--muted)}.eyebrow{font-size:.77rem;letter-spacing:.15em;font-weight:800;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+@keyframes enter{from{opacity:.1;transform:translateY(18px) scale(.992)}to{opacity:1;transform:none}}
+#home{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;overflow:hidden;background:#102e43;justify-content:center;color:white}
+#home .hero-slide{position:absolute;inset:0;z-index:-3;background-size:cover;background-position:center;opacity:0;animation:hero 21s infinite linear;transform:scale(1);background-color:#173e58}.hero-slide:nth-child(1){animation-delay:0s;background-image:url('https://res.cloudinary.com/aldine/image/upload/v1686234274/couple_moving.png')}.hero-slide:nth-child(2){animation-delay:7s;background-image:url('https://res.cloudinary.com/aldine/image/upload/v1752349446/Move_In_Box_qztzoy.jpg')}.hero-slide:nth-child(3){animation-delay:14s;background-image:url('https://d162qya9roxth5.cloudfront.net/api/v1/external-images/render/aHR0cHM6Ly9zdG9yYWdlbHktcHJvZC1wdWJsaWMtYXNzZXRzLnMzLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tL3VwbG9hZHMvbG9jYXRpb25zL3JpZ2h0LW1vdmUtc3RvcmFnZS8xNzc1ODUwNDc0MDc2c2VsZi1zdG9yYWdlLXVuaXRzLWh1bWJsZV81ODZfbDAwMV84MDAud2VicA/self-storage-units-humble-w720.webp?c=2')}.hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#061b2be8 3%,#0b2c40be 48%,#0c293d3d 100%),linear-gradient(0deg,#061e30ae,transparent 45%)}@keyframes hero{0%{opacity:0;transform:scale(1)}6%{opacity:1}31%{opacity:1}39%{opacity:0;transform:scale(1.09)}100%{opacity:0}}
+.homebar{position:absolute;top:0;left:0;right:0;padding:clamp(23px,4vw,48px) clamp(24px,5.5vw,80px);display:flex;justify-content:space-between;align-items:center;gap:15px}.homebar .brandMark{background:white;color:var(--blue);box-shadow:none}.homebar .brandText{font-size:22px}.location{font-size:14px;color:#e8f1f4;font-weight:600;text-align:right}.homeinner{padding:110px clamp(26px,7.5vw,110px) 120px;max-width:1160px;position:relative}.homeinner .welcome{font-size:clamp(1rem,2vw,1.3rem);color:#aee5fa;font-weight:600;margin:0 0 24px}.heroButton{display:flex;align-items:center;gap:28px;text-align:left;color:white;border:1px solid #ffffff55;background:#ffffff13;backdrop-filter:blur(10px);box-shadow:0 12px 60px #0016234a;padding:clamp(22px,3.5vw,43px);border-radius:35px;width:min(100%,900px);transition:.25s;line-height:1.045;letter-spacing:-.04em;font-size:clamp(2.7rem,6.7vw,6.2rem);font-weight:620}.heroButton:hover,.heroButton:active{background:#ffffff25;transform:translateY(-3px)}.heroButton .circle{flex:none;width:clamp(60px,8vw,100px);height:clamp(60px,8vw,100px);border-radius:50%;background:#00a4d8;display:grid;place-items:center;font-size:clamp(2rem,4.8vw,4rem);box-shadow:0 9px 28px #001b2b3f}.heroSub{margin-top:24px;color:#e8f3f7;font-size:clamp(1.08rem,1.75vw,1.35rem);max-width:590px;line-height:1.5}.homefoot{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:25px clamp(24px,5.5vw,80px);color:#e0edf4;font-weight:500;font-size:.92rem;gap:16px}.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;background:#ffffff88;border-radius:99px}.dots i{animation:dot 21s infinite linear}.dots i:nth-child(2){animation-delay:7s}.dots i:nth-child(3){animation-delay:14s}@keyframes dot{0%,32%{width:20px;background:#8bd8f3}39%,100%{width:7px;background:#ffffff88}}
+.choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:950px;width:100%;margin:0 auto}.choice{background:white;padding:28px 24px;text-align:center;color:var(--navy);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:.2s;min-height:235px;position:relative}.choice:hover,.choice:active,.choice.selected{background:#f0faff;border-color:var(--bright);transform:translateY(-3px)}.choice .choiceArt{height:125px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#ebf5f9,#d2e7f0);font-size:80px;margin-bottom:17px;overflow:hidden}.choice strong{font-size:clamp(1.35rem,2.5vw,2rem)}.choice p{font-size:.96rem;color:var(--muted);margin-top:6px}.choice .go{position:absolute;right:16px;bottom:17px;color:var(--blue);font-size:1.5rem}
+.roomgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:960px;margin:auto;width:100%}.roomcard{min-height:140px;background:white;border:2px solid var(--line);color:var(--navy);box-shadow:var(--shadow);padding:18px;text-align:center}.roomcard strong{display:block;font-size:3.3rem;line-height:1.15;font-weight:720;letter-spacing:-.05em}.roomcard span{display:block;font-size:1rem;color:var(--muted);margin-top:4px}.roomcard:hover,.roomcard:active,.roomcard.selected{border-color:var(--bright);background:#effaff}
+.itemsgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.item{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 10px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--navy);font-size:1rem;font-weight:650;position:relative}.item .emoji{font-size:36px}.item.selected{border-color:var(--bright);background:#eaf8fd}.item.selected:after{content:'✓';position:absolute;top:8px;right:10px;color:var(--blue);font-size:21px;font-weight:800}
+.detailsgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.detailsgrid h3{margin-bottom:10px;font-size:1.15rem}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:2px solid var(--line);min-height:52px;padding:10px 17px;color:var(--navy);font-weight:650;border-radius:14px}.chip.selected{background:#dff4fc;border-color:var(--bright);color:#075e87}
+.actionbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:30px}.primary{background:var(--blue);color:white;font-size:1.08rem;font-weight:750;border-radius:15px;padding:18px 28px;min-height:60px;box-shadow:0 8px 20px #007fb42a;transition:background .18s;display:inline-flex;gap:12px;align-items:center;justify-content:center}.primary:hover,.primary:active{background:#006a9a}.secondary{background:white;color:var(--navy);border:1px solid var(--line);border-radius:15px;padding:17px 24px;min-height:58px;font-weight:700}.secondary:hover{background:#eff5f7}
+#recommendations .pagehead{margin-bottom:20px}.fithead{max-width:950px;margin:0 auto 20px;text-align:center}.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1050px;width:100%;margin:0 auto}.resultgrid.single{grid-template-columns:minmax(0,535px);justify-content:center}.unit{background:white;box-shadow:var(--shadow);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}.unit.highlight{border-color:#0096c9}.unitTop{background:linear-gradient(120deg,#e2f3f9,#f1f7f9);padding:20px 24px;display:flex;gap:18px;align-items:center;min-height:145px}.space-icon{width:122px;height:106px;background:#c6dfe8;border-radius:13px;display:flex;align-items:flex-end;justify-content:center;flex:none;position:relative;overflow:hidden}.door{width:78%;height:77%;border:5px solid #8eafb9;border-bottom:0;background:repeating-linear-gradient(0deg,#b4c7ce 0,#b4c7ce 5px,#e4edf0 6px,#e4edf0 10px);box-shadow:inset 0 -9px 0 #a7bac3;position:relative}.door:after{content:'';position:absolute;width:24px;height:5px;background:#829ca7;left:calc(50% - 12px);bottom:13px;border-radius:3px}.unitTop h3{font-size:clamp(1.9rem,3.9vw,3rem);line-height:1.05;letter-spacing:-.045em}.unitTop p{margin-top:6px;color:#47677a;font-weight:650}.unitMain{padding:20px 24px;flex:1;display:flex;flex-direction:column;gap:13px}.offer{background:#e2f3e9;color:#1a6547;display:inline-flex;align-items:center;border-radius:8px;padding:8px 11px;font-weight:700;font-size:.9rem;align-self:flex-start}.rate{font-size:clamp(2.7rem,5vw,4.1rem);font-weight:770;line-height:.98;letter-spacing:-.05em;color:var(--navy)}.rate small{font-size:1rem;letter-spacing:0;font-weight:500;color:var(--muted)}.street{font-size:1rem;color:var(--muted)}.street del{margin-right:4px}.unit .primary{width:100%;margin-top:auto}.fitlabel{font-size:.76rem;color:var(--blue);font-weight:800;letter-spacing:.12em;text-transform:uppercase}.sourceNote{text-align:center;color:var(--muted);font-size:.87rem;margin-top:18px;line-height:1.5}.empty{border:1px solid var(--line);background:white;border-radius:20px;max-width:700px;margin:auto;padding:32px;text-align:center;box-shadow:var(--shadow)}.empty p{line-height:1.6;margin:15px 0 26px}
+.estimateLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}.panel{border:1px solid var(--line);background:white;border-radius:22px;padding:24px;box-shadow:var(--shadow)}.estimateUnit{display:flex;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}.estimateUnit .space-icon{width:82px;height:74px}.estimateUnit h3{font-size:1.7rem}.estimateUnit p{margin:5px 0 0;color:var(--muted)}label.fieldlabel{display:block;font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:7px}.field{margin-bottom:16px}input:not([type=checkbox]){width:100%;border:1.5px solid #b9cdd8;border-radius:13px;padding:15px;min-height:56px;color:var(--navy);background:#fcfefe;font-size:1.08rem;outline-offset:2px}input[type=date]{color-scheme:light}.summaryTop{background:var(--navy);color:white;margin:-24px -24px 18px;padding:23px 24px;border-radius:21px 21px 0 0;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.summaryTop .total{font-size:clamp(2rem,3.7vw,3.55rem);letter-spacing:-.04em;font-weight:750;line-height:1.1;margin-top:6px}.summaryTop .monthly{font-size:1.55rem;font-weight:700;margin-top:8px}.summaryTop small{color:#cae0ec}.lines{display:grid;gap:0}.line{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid #e4ecef;font-size:.98rem;line-height:1.3}.line:last-child{border-bottom:0}.line span:last-child{font-weight:650;white-space:nowrap}.line.discount{color:var(--green)}.line.totalline{font-weight:800;border-top:2px solid var(--line);font-size:1.15rem;padding-top:13px;margin-top:8px}.miniOffer{font-weight:700;color:var(--green);background:#e9f5ee;border-radius:12px;padding:13px;margin:10px 0;line-height:1.4}.note{font-size:.85rem;color:var(--muted);line-height:1.45;margin-top:12px}.error{color:#a02a21;font-weight:650;font-size:.94rem;line-height:1.4;margin-top:10px}
+#contact{justify-content:flex-start}.contactLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:19px;align-items:start}.contactFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.contactFields .field{margin:0}.full{grid-column:1/-1}.contactFields input.activeinput{border-color:var(--bright);box-shadow:0 0 0 3px #009bd125}.consent{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#edf5f8;border:1px solid var(--line);border-radius:13px;cursor:pointer;line-height:1.4;font-size:.84rem;color:#365369;margin-top:14px}.consent input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin:1px}.contactLayout .panel{padding:20px}.requestSummary{font-size:.95rem;font-weight:650;color:#35596f;line-height:1.5;padding-bottom:14px;margin-bottom:15px;border-bottom:1px solid var(--line)}.keyboard{border:1px solid var(--line);border-radius:20px;background:#e8f0f4;padding:13px;box-shadow:var(--shadow);display:grid;gap:8px}.keyboard .keyrow{display:flex;justify-content:center;gap:5px}.key{flex:1;min-width:0;min-height:49px;background:white;color:var(--navy);border:1px solid #d0dfe6;border-radius:10px;font-size:1.15rem;font-weight:650;box-shadow:0 2px 0 #b8cfd8;padding:2px 4px;touch-action:manipulation}.key:hover,.key:active{background:#d0edf8}.key.wide{flex:1.75;font-size:.85rem}.key.space{flex:4}.key.accent{background:var(--blue);color:white;border-color:var(--blue)}.keyboard p{padding:2px 6px;color:var(--muted);font-size:.8rem}.formBtns{display:flex;gap:10px;margin-top:19px}.formBtns .primary{flex:1}.formBtns .secondary{width:auto}.success{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:28px;padding:clamp(32px,5vw,70px);text-align:center;box-shadow:var(--shadow)}.successMark{margin:auto auto 24px;width:90px;height:90px;background:#e1f4e9;border-radius:50%;color:var(--green);display:grid;place-items:center;font-size:60px}.success p{font-size:1.15rem;color:var(--muted);line-height:1.5;margin:18px 0}.success .ref{font-size:1rem;margin:15px 0 26px;color:var(--navy);font-weight:800}
+#footer{padding:13px clamp(20px,4vw,64px);min-height:48px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.77rem;color:var(--muted);border-top:1px solid var(--line);background:#fff;line-height:1.35}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:#071e30b5;z-index:20;padding:20px;backdrop-filter:blur(6px)}.modal{background:white;border-radius:26px;padding:35px;max-width:520px;text-align:center;box-shadow:var(--shadow)}.modal p{margin:17px 0 25px;color:var(--muted);line-height:1.5}.modal .primary{width:100%;margin-top:10px}.modal .secondary{width:100%}
+@media(min-width:1200px){#contact .pagehead{margin-bottom:22px}.key{min-height:61px;font-size:1.35rem}}
+@media(max-width:900px){.page:not(#home){padding:28px 22px}.itemsgrid{grid-template-columns:repeat(3,1fr)}.choice{padding:20px}.contactLayout{grid-template-columns:1fr}.contactLayout .panel{padding:15px}.keyboard{max-width:800px;margin:auto;width:100%}.key{min-height:43px}.estimateLayout{gap:15px}.panel{padding:18px}.summaryTop{padding:18px;margin:-18px -18px 15px}.unitTop{padding:16px}.unitMain{padding:16px}.space-icon{width:90px;height:83px}.homebar{padding:25px}.location{font-size:12px}}
+@media(max-width:620px){#topbar{height:70px;padding:0 13px;gap:9px}.brandMark{width:37px;height:37px;font-size:25px;border-radius:10px}.brandText{font-size:16px}.brandText small{font-size:10px}.topactions{gap:5px}.quiet{padding:10px 12px;font-size:.8rem}.progress{max-width:80px}.page:not(#home){padding:24px 16px}.homeinner{padding:105px 20px 120px}.heroButton{border-radius:24px;padding:21px 17px;gap:12px;font-size:clamp(2.7rem,10vw,4rem)}.heroButton .circle{width:54px;height:54px}.homebar .brandText{font-size:18px}.homebar{padding:21px}.homefoot{padding:19px;font-size:12px}.location{display:none}.choicegrid,.resultgrid,.estimateLayout{grid-template-columns:1fr}.choice{min-height:145px;display:grid;grid-template-columns:105px 1fr;gap:8px 18px;text-align:left;align-items:center}.choice .choiceArt{height:95px;grid-row:span 2;margin:0;font-size:57px}.choice strong{align-self:end;font-size:1.55rem}.choice p{align-self:start;margin:0}.roomgrid{gap:8px}.roomcard{min-height:116px;padding:12px 5px}.roomcard strong{font-size:2.7rem}.pagehead{margin-bottom:21px}.itemsgrid{grid-template-columns:repeat(2,1fr);gap:8px}.item{min-height:93px;padding:10px}.detailsgrid{grid-template-columns:1fr;gap:17px}.chip{min-height:48px;padding:8px 12px;font-size:.92rem}.actionbar{gap:9px;margin-top:22px}.primary,.secondary{padding:15px;min-height:54px;font-size:1rem}.unitTop{min-height:100px}.unitMain{gap:10px}.contactFields{gap:9px}.keyboard{padding:8px;gap:6px}.key{min-height:40px;border-radius:6px;font-size:.9rem}.keyboard .keyrow{gap:3px}.key.wide{font-size:.67rem}#footer{font-size:.7rem;padding:12px 15px;flex-wrap:wrap}.homefoot .dots{display:none}}
+@media(max-height:800px) and (min-width:901px){#topbar{height:70px}.page:not(#home){padding-top:25px;padding-bottom:20px}.pagehead{margin-bottom:17px}h2{font-size:2.5rem}.item{min-height:90px;padding:11px 8px}.item .emoji{font-size:29px}.detailsgrid{margin-top:18px}.actionbar{margin-top:20px}.choice{min-height:210px}.roomcard{min-height:125px}#contact .pagehead{margin-bottom:15px}.contactLayout .panel{padding:17px}.key{min-height:47px}.panel{padding:20px}.summaryTop{margin:-20px -20px 15px;padding:18px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#home .hero-slide:first-child{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="topbar" class="hide"><div class="brand"><div class="brandMark" aria-hidden="true">✓</div><div class="brandText">Right Move Storage<small>Aldine</small></div></div><div class="progress" id="progress" aria-label="Progress"></div><div class="topactions"><button class="quiet" id="homeBtn" type="button">↺ Start over</button></div></header>
+<main>
+<section class="page active" id="home" aria-labelledby="startTitle">
+<div class="hero-slide" aria-hidden="true"></div><div class="hero-slide" aria-hidden="true"></div><div class="hero-slide" aria-hidden="true"></div><div class="hero-overlay"></div>
+<div class="homebar"><div class="brand"><div class="brandMark" aria-hidden="true">✓</div><div class="brandText">Right Move Storage<small>Aldine</small></div></div><p class="location">21667 Aldine Westfield Road<br>Humble, Texas</p></div>
+<div class="homeinner"><p class="welcome">Let's find the right space for you.</p><button class="heroButton" id="startBtn"><span id="startTitle">What are you<br>needing to store?</span><span class="circle" aria-hidden="true">→</span></button><p class="heroSub">Tell us what you're storing and we'll help you find a space that fits.</p></div>
+<div class="homefoot"><span>Touch the screen to get started</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Right Move Storage – Aldine</span></div>
+</section>
+<section class="page" id="property"><div class="pagehead"><h2>Where are you moving from?</h2><p>Select the space you're storing items from.</p></div>
+<div class="choicegrid"><button class="choice" data-property="House"><div class="choiceArt" aria-hidden="true">🏡</div><strong>House</strong><p>Furniture, rooms and garage contents</p><span class="go">→</span></button><button class="choice" data-property="Apartment"><div class="choiceArt" aria-hidden="true">🏢</div><strong>Apartment</strong><p>Studio, apartment or condo</p><span class="go">→</span></button></div><div class="actionbar"><button class="secondary" data-back="home">← Back</button><span></span></div></section>
+<section class="page" id="rooms"><div class="pagehead"><h2>How many rooms are you storing?</h2><p>Count the rooms whose contents will go into storage.</p></div><div class="roomgrid" id="roomOptions"></div><div class="actionbar"><button class="secondary" data-back="property">← Back</button><span></span></div></section>
+<section class="page" id="items"><div class="pagehead"><h2>What are you bringing?</h2><p>Tap everything that sounds like you. You can also skip this.</p></div><div class="itemsgrid" id="itemOptions"></div>
+<div class="detailsgrid"><div id="garageWrap"><h3>Garage contents to store?</h3><div class="chips" id="garageOptions"></div></div><div><h3>Preferred storage type</h3><div class="chips" id="accessOptions"></div></div></div>
+<div class="actionbar"><button class="secondary" data-back="rooms">← Back</button><button id="resultsBtn" class="primary">Find my storage space →</button></div></section>
+<section class="page" id="recommendations"><div class="pagehead"><h2>Spaces for your belongings</h2><p id="fitSubtitle"></p></div><div id="resultOptions" class="resultgrid"></div><p class="sourceNote" id="rateNote"></p><div class="actionbar"><button class="secondary" data-back="items">← Back</button><button class="secondary" id="helpBtn">Ask the office</button></div></section>
+<section class="page" id="estimate"><div class="pagehead"><h2>Your move-in estimate</h2><p>Choose your move-in date and review the estimated charges.</p></div><div class="estimateLayout">
+<div class="panel"><div class="estimateUnit"><div class="space-icon" aria-hidden="true"><div class="door"></div></div><div><h3 id="estUnit"></h3><p id="estType"></p><p id="estRate"></p></div></div><div class="field"><label class="fieldlabel" for="moveDate">Move-in date</label><input type="date" id="moveDate"></div><div class="field"><label class="fieldlabel">Insurance / coverage</label><p id="coverageDisplay" class="muted"></p></div><div class="miniOffer" id="promoDisplay"></div><p class="note">This estimate is not a lease or a guaranteed reservation. The office will confirm unit availability, coverage details, rates, promotions and all fees before move-in.</p><div id="dateError" class="error" role="alert"></div></div>
+<div class="panel"><div class="summaryTop"><div><small>Estimated due at move-in</small><div class="total" id="due">—</div></div><div><small>Normal monthly total</small><div class="monthly" id="monthly">—</div></div></div><div id="period" class="note"></div><div id="breakdown" class="lines"></div></div>
+</div><div class="actionbar"><button class="secondary" data-back="recommendations">← Back</button><button class="primary" id="rentBtn">Rent Now →</button></div></section>
+<section class="page" id="contact"><div class="pagehead"><h2>Let's get you moved in.</h2><p>Send your rental request to the Aldine office.</p></div><div class="contactLayout"><div class="panel"><div class="requestSummary" id="requestSummary"></div><form id="contactForm" novalidate><div class="contactFields"><div class="field"><label class="fieldlabel" for="firstName">First name</label><input id="firstName" maxlength="60" autocomplete="off" inputmode="none" required placeholder="First name"></div><div class="field"><label class="fieldlabel" for="lastName">Last name</label><input id="lastName" maxlength="60" autocomplete="off" inputmode="none" required placeholder="Last name"></div><div class="field full"><label class="fieldlabel" for="email">Email address</label><input id="email" type="email" maxlength="160" autocomplete="off" inputmode="none" required placeholder="you@example.com"></div><div class="field full"><label class="fieldlabel" for="mobile">Mobile number</label><input id="mobile" type="tel" maxlength="14" autocomplete="off" inputmode="none" required placeholder="(281) 555-0100"></div></div><label class="consent"><input type="checkbox" id="smsConsent"><span><strong>Optional consent to receive text messages</strong><br><span id="consentText"></span></span></label><p class="note">By submitting, you request that the Aldine office contact you about this inquiry. No payment is collected or unit reserved by this terminal.</p><div id="formError" class="error" role="alert"></div><div class="formBtns"><button type="button" class="secondary" id="contactBack">← Back</button><button type="submit" class="primary" id="submitBtn">Submit request</button></div></form></div>
+<div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div></div></section>
+<section class="page" id="success"><div class="success"><div class="successMark" aria-hidden="true">✓</div><h2 id="successTitle">Thank you!</h2><p id="successText"></p><div class="ref" id="refNumber"></div><button class="primary" id="doneBtn">Done</button></div></section>
+</main>
+<footer id="footer" class="hide"><span>Right Move Storage – Aldine • (281) 233-0400</span><span id="footerStatus">Rental assistance</span></footer>
+</div>
+<div id="idleModal" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="idleTitle"><div class="modal"><h2 id="idleTitle">Still there?</h2><p id="idleMessage">This session will reset for your privacy.</p><button class="primary" id="continueBtn">Continue my request</button><button class="secondary" id="resetBtn" style="margin-top:10px">Start over</button></div></div>
+<div id="confirmModal" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal"><h2 id="confirmTitle">Start over?</h2><p>Your selections and any contact details will be cleared.</p><button class="primary" id="yesReset">Start over</button><button class="secondary" id="noReset" style="margin-top:10px">Keep going</button></div></div>
+<script>
+"use strict";
+/* Standalone preview uses published rate snapshot; deployment retrieves the office-maintained Google Sheet. */
+const SITE_URL="https://www.rightmovestorage.com/storage-units/texas/humble/aldine-westfield-road";
+const SMS_TEXT="I agree to receive text messages from Right Move Storage – Aldine at the mobile number provided about my rental inquiry and related service updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of renting.";
+const PREVIEW_SETTINGS={coverage:17,admin:25,lock:15.99,tax:8.25,coverageLabel:"Coverage estimate (limit confirmed by office)",verified:"2026-12-26"};
+// ID, width, depth, access, web, street, smart, promo fraction, promotion label, available
+const PREVIEW_ROWS=[
+["cc5x5-2",5,5,"Climate controlled · 2nd floor",12,13,15,1,"1 Month Rent Free",true],
+["cc5x5-1",5,5,"Climate controlled · 1st floor",14,15,15,1,"1 Month Rent Free",true],
+["cc5x75-2",5,7.5,"Climate controlled · 2nd floor",22,24,15,1,"1 Month Rent Free",true],
+["walk5x10",5,10,"Walkway access",16,18,15,1,"1 Month Rent Free",true],
+["cc5x10-2",5,10,"Climate controlled · 2nd floor",24,26,15,1,"1 Month Rent Free",true],
+["cc5x10-1",5,10,"Climate controlled · 1st floor",30,33,15,1,"1 Month Rent Free",true],
+["cc10x75-2",10,7.5,"Climate controlled · 2nd floor",39,43,15,1,"1 Month Rent Free",true],
+["du10x10",10,10,"Drive-up access",45,49,15,1,"1 Month Rent Free",true],
+["cc10x10-2",10,10,"Climate controlled · 2nd floor",63,69,15,1,"1 Month Rent Free",true],
+["cc10x10-1",10,10,"Climate controlled · 1st floor",79,87,15,1,"1 Month Rent Free",true],
+["du10x15-c",10,15,"Covered drive-up",66,73,15,1,"1 Month Rent Free",true],
+["cc10x15-2",10,15,"Climate controlled · 2nd floor",110,121,15,1,"1 Month Rent Free",false],
+["cc10x15-1",10,15,"Climate controlled · 1st floor",121,133,15,1,"1 Month Rent Free",false],
+["du10x20",10,20,"Drive-up access",94,103,15,1,"1 Month Rent Free",true],
+["du10x20-c",10,20,"Covered drive-up",101,111,15,1,"1 Month Rent Free",true],
+["cc10x20-1",10,20,"Climate controlled · 1st floor",178,196,15,1,"1 Month Rent Free",false],
+["du15x15-c",15,15,"Covered drive-up",117,129,15,1,"1 Month Rent Free",true],
+["du10x30",10,30,"Drive-up access",144,158,15,1,"1 Month Rent Free",false],
+["du15x20-c",15,20,"Covered drive-up",156,171,15,1,"1 Month Rent Free",false],
+["cc15x20-1",15,20,"Climate controlled · 1st floor",252,277,15,1,"1 Month Rent Free",false],
+["du20x20-c",20,20,"Covered drive-up",223,245,15,1,"1 Month Rent Free",true],
+["cc20x20-1",20,20,"Climate controlled · 1st floor",339,373,15,1,"1 Month Rent Free",false]
+];
+const asUnit=r=>({id:r[0],w:r[1],d:r[2],access:r[3],web:r[4],street:r[5],smart:r[6],promo:r[7],offer:r[8],available:r[9]});
+const hasBackend=typeof google!=="undefined"&&google.script&&google.script.run;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const rate=n=>money(n).replace(/\.00$/,'');
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const size=u=>u.w+"′ × "+u.d+"′";
+const area=u=>u.w*u.d;
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+let config={settings:PREVIEW_SETTINGS,units:PREVIEW_ROWS.map(asUnit),version:"preview",source:"preview"};
+let dataReady=!hasBackend, loading=false, current="home", sending=false, activeField=null, shift=true, lastActivity=Date.now(), idleStarted=0, closingAt=0, sessionId="", requestKey="";
+const freshState=()=>({property:null,rooms:0,items:[],garage:0,access:"Any",unitId:null,date:iso(new Date()),quote:null,assistance:false});
+let state=freshState();
+const pages=["property","rooms","items","recommendations","estimate","contact"];
+const itemList=[["bed","🛏️","Beds & mattresses",25],["sofa","🛋️","Sofa & chairs",35],["table","🪑","Tables & dining",22],["dresser","🗄️","Dressers & cabinets",25],["appliances","🧺","Appliances",30],["boxes","📦","Boxes & totes",20],["electronics","🖥️","TV & electronics",12],["tools","🧰","Tools & equipment",25]];
+function show(id){
+ current=id;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ $("topbar").classList.toggle("hide",id==="home");$("footer").classList.toggle("hide",id==="home");
+ $("progress").replaceChildren(...pages.map((_,i)=>el("span",i<=pages.indexOf(id)?"on":"")));
+ $("footerStatus").textContent=hasBackend?(dataReady?"Office rental request":"Rates awaiting office confirmation"):"Standalone preview • No emails sent";
+ window.scrollTo(0,0);lastActivity=Date.now();idleStarted=0;$("idleModal").classList.add("hide");
+ if(id==="rooms")renderRooms();if(id==="items")renderItems();if(id==="recommendations")renderResults();
+ if(id==="estimate")renderEstimate();if(id==="contact")renderContact();
+ if(id==="success")closingAt=Date.now()+45000;else closingAt=0;
+}
+function clearForm(){for(const id of ["firstName","lastName","email","mobile"])$(id).value="";$("smsConsent").checked=false;$("formError").textContent="";activeField=null}
+function reset(){if(sending)return;state=freshState();sessionId="";requestKey="";clearForm();$("confirmModal").classList.add("hide");show("home");loadCatalog()}
+function loadCatalog(){
+ if(!hasBackend||loading)return;
+ loading=true;dataReady=false;google.script.run.withSuccessHandler(data=>{
+  loading=false;
+  if(!data||!Array.isArray(data.units)||!data.settings){dataReady=false;return}
+  config=data;dataReady=true;
+  if(current==="recommendations")renderResults();
+ }).withFailureHandler(()=>{loading=false;dataReady=false;if(current==="recommendations")renderResults()}).getKioskData();
+}
+function begin(){state=freshState();clearForm();sessionId=crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);requestKey="";show("property");loadCatalog()}
+$("startBtn").addEventListener("click",begin);
+$("homeBtn").addEventListener("click",()=>{if(!sending)$("confirmModal").classList.remove("hide")});
+$("yesReset").onclick=reset;$("noReset").onclick=()=>$("confirmModal").classList.add("hide");
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{if(!sending){if(b.dataset.back==="home")reset();else show(b.dataset.back)}});
+document.querySelectorAll("[data-property]").forEach(b=>b.onclick=()=>{if(state.property!==b.dataset.property){state.rooms=0;state.items=[];state.garage=0}state.property=b.dataset.property;show("rooms")});
+function renderRooms(){
+ const opts=state.property==="Apartment"?[["Studio",1],["1 room",1],["2 rooms",2],["3 rooms",3],["4 rooms",4],["5+ rooms",5]]:[["1 room",1],["2 rooms",2],["3 rooms",3],["4 rooms",4],["5 rooms",5],["6+ rooms",6]];
+ $("roomOptions").replaceChildren(...opts.map(([label,n])=>{const b=el("button","roomcard"+(state.rooms===n&&state.roomLabel===label?" selected":""));b.type="button";b.append(el("strong","",label==="Studio"?"Studio":label.split(" ")[0]),el("span","",label==="Studio"?"Apartment":label.replace(/^\S+ /,"")));b.onclick=()=>{state.rooms=n;state.roomLabel=label;show("items")};return b}));
+}
+function renderItems(){
+ $("itemOptions").replaceChildren(...itemList.map(([id,icon,label])=>{const b=el("button","item"+(state.items.includes(id)?" selected":""));b.setAttribute("aria-pressed",String(state.items.includes(id)));b.append(el("span","emoji",icon),el("span","",label));b.onclick=()=>{state.items=state.items.includes(id)?state.items.filter(x=>x!==id):[...state.items,id];renderItems()};return b}));
+ $("garageWrap").classList.toggle("hide",state.property!=="House");if(state.property!=="House")state.garage=0;
+ chipGroup("garageOptions",[[0,"None"],[1,"1-car"],[2,"2-car"]],state.garage,v=>{state.garage=v;renderItems()});
+ chipGroup("accessOptions",[["Any","Any type"],["Climate","Climate controlled"],["Drive","Drive-up"]],state.access,v=>{state.access=v;renderItems()});
+}
+function chipGroup(id,options,selected,onClick){
+ $(id).replaceChildren(...options.map(([v,label])=>{const b=el("button","chip"+(v===selected?" selected":""),label);b.setAttribute("aria-pressed",String(v===selected));b.onclick=()=>onClick(v);return b}));
+}
+// A conservative sizing heuristic, not measurement of actual volume.
+function estimateSpace(){
+ const rooms=[0,50,75,100,150,200,250][Math.min(6,state.rooms)]||50;
+ const items=state.items.reduce((s,id)=>s+(itemList.find(x=>x[0]===id)?.[3]||0),0);
+ return Math.ceil((Math.max(rooms,items)+[0,100,200][state.garage])/25)*25;
+}
+function recommendations(){
+ const need=estimateSpace();
+ const matches=config.units.filter(u=>u.available&&area(u)>=need&&(state.access==="Any"||u.access.toLowerCase().includes(state.access.toLowerCase()))).sort((a,b)=>area(a)-area(b)||a.web-b.web);
+ if(!matches.length)return [];
+ const first=matches[0], same=matches.filter(u=>u.id!==first.id&&area(u)===area(first)&&u.access!==first.access);
+ // Prefer an alternative access or floor at the same size, then the next size up.
+ const alt=(state.access==="Any"?same.find(u=>u.access.toLowerCase().includes("climate")!==first.access.toLowerCase().includes("climate")):null)||same[0]||matches.find(u=>area(u)>area(first));
+ return alt?[first,alt]:[first];
+}
+function unitCard(u,i){
+ const b=el("article","unit"+(i===0?" highlight":""));
+ const top=el("div","unitTop"), icon=el("div","space-icon");icon.setAttribute("aria-hidden","true");icon.append(el("div","door"));
+ const label=el("div");label.append(el("div","fitlabel",i===0?"Suggested fit":"Another option"),el("h3","",size(u)),el("p","",u.access+" · "+area(u)+" sq ft"));top.append(icon,label);
+ const main=el("div","unitMain");
+ if(u.offer&&u.promo>0)main.append(el("div","offer",u.offer));
+ const st=el("div","street");if(u.street>u.web){const del=el("del","",rate(u.street)+"/mo");st.append(del,document.createTextNode(" In-store / street rate"))}else st.textContent="In-store rate "+rate(u.street)+"/mo";
+ const price=el("div","rate",rate(u.web));price.append(el("small",""," / month"));
+ main.append(st,price,el("p","muted small","Web rate · additional monthly and one-time charges apply."));
+ const button=el("button","primary","View move-in estimate →");button.onclick=()=>{state.unitId=u.id;state.assistance=false;state.quote=null;requestKey="";show("estimate")};
+ main.append(button);b.append(top,main);return b;
+}
+function renderResults(){
+ const need=estimateSpace();$("fitSubtitle").textContent="Suggested starting size: about "+need+" sq ft · actual space needed may vary.";
+ const grid=$("resultOptions");grid.replaceChildren();grid.classList.toggle("single",true);
+ if(hasBackend&&!dataReady){
+  const e=el("div","empty");e.append(el("h3","",loading?"Checking rates…":"Rates are temporarily unavailable"),el("p","","Ask the office for assistance. No outdated rates will be represented as current."));grid.append(e);
+ }else{
+  const list=recommendations();grid.classList.toggle("single",list.length<2);
+  if(list.length)grid.append(...list.map(unitCard));else{const e=el("div","empty");e.append(el("h3","","Let's find a space together"),el("p","","No currently listed unit meets this size and storage preference. The office can check other options, availability or multiple units."));grid.append(e)}
+ }
+ const verified=config.settings.verified||"not supplied";
+ $("rateNote").textContent=(hasBackend?"Published-rate catalog checked: ":"Preview rates from website: ")+verified+" · Rates, promotions and availability are subject to office confirmation.";
+}
+function calculate(u,date,settings){
+ const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);if(!match)return null;
+ const [y,m,day]=match.slice(1).map(Number),days=new Date(y,m,0).getDate();
+ if(m<1||m>12||day<1||day>days)return null;
+ const count=days-day+1, rows=[];
+ const add=(label,value)=>rows.push({label,value:cents(value)});
+ const rent=u.web,coverage=settings.coverage,smart=u.smart,admin=settings.admin,lock=settings.lock,tax=settings.tax/100,p=u.promo;
+ add("Rent prorated ("+count+"/"+days+" days)",rent*count/days);
+ add("Coverage prorated ("+count+"/"+days+" days)",coverage*count/days);
+ const start=new Date(y,m-1,day),end=new Date(y,m,0),next=new Date(y,m,1);
+ let period="";
+ if(day<=15){if(p>0)add("Rent promotion ("+Math.round(p*100)+"%)",-cents(rent*count/days*p));period="Current month: "+fmt(start)+" – "+fmt(end)+"."+(p>0?" Promotion applies to prorated rent.":"")}
+ else{add("Next month rent",rent);if(p>0)add("Next month rent promotion ("+Math.round(p*100)+"%)",-cents(rent*p));add("Next month coverage",coverage);period="Current month: "+fmt(start)+" – "+fmt(end)+". Includes next month rent and coverage ("+fmt(next)+")."+(p>0?" Promotion applies to next month rent.":"")}
+ add("Storage Defender / Smart Unit",smart);add("Administrative fee",admin);add("Cylinder lock",lock);add("Sales tax on cylinder lock ("+settings.tax+"%)",lock*tax);
+ return {rows,total:cents(rows.reduce((a,b)=>a+b.value,0)),monthly:cents(rent+coverage+smart),period};
+}
+function currentUnit(){return config.units.find(u=>u.id===state.unitId&&u.available)}
+function renderEstimate(){
+ const u=currentUnit();if(!u||(hasBackend&&!dataReady)){show("recommendations");return}
+ $("estUnit").textContent=size(u)+" · "+area(u)+" sq ft";$("estType").textContent=u.access;
+ $("estRate").textContent=money(u.web)+"/month web rent (was "+money(u.street)+")";
+ $("coverageDisplay").textContent=money(config.settings.coverage)+"/month · "+config.settings.coverageLabel;
+ $("promoDisplay").textContent=u.promo>0?u.offer+" · applies to rent only.":"No rent promotion listed.";
+ $("moveDate").min=iso(new Date());$("moveDate").value=state.date<iso(new Date())?iso(new Date()):state.date;updateEstimate()
+}
+function updateEstimate(){
+ const u=currentUnit();if(!u)return;
+ const date=$("moveDate").value;state.date=date;
+ const valid=date>=iso(new Date()),q=valid?calculate(u,date,config.settings):null;state.quote=q;requestKey="";
+ $("dateError").textContent=q?"":"Choose a move-in date of today or later.";$("rentBtn").disabled=!q;
+ $("due").textContent=q?money(q.total):"—";$("monthly").textContent=q?money(q.monthly):"—";$("period").textContent=q?q.period:"";
+ const list=$("breakdown");list.replaceChildren();
+ if(q){for(const row of q.rows){const r=el("div","line"+(row.value<0?" discount":""));r.append(el("span","",row.label),el("span","",(row.value<0?"−":"")+money(Math.abs(row.value))));list.append(r)}const total=el("div","line totalline");total.append(el("span","","Estimated total"),el("span","",money(q.total)));list.append(total)}
+}
+$("moveDate").addEventListener("change",updateEstimate);
+$("rentBtn").onclick=()=>{if(state.quote){state.assistance=false;show("contact")}};
+$("resultsBtn").onclick=()=>show("recommendations");
+$("helpBtn").onclick=()=>{state.unitId=null;state.quote=null;state.assistance=true;requestKey="";show("contact")};
+function renderContact(){
+ $("consentText").textContent=SMS_TEXT;
+ const u=currentUnit();
+ $("requestSummary").textContent=state.assistance?"Office assistance request · "+estimateSpace()+" sq ft estimated":size(u)+" · "+u.access+" · Estimated move-in "+money(state.quote.total)+" · Move-in "+state.date;
+ $("submitBtn").disabled=false;$("submitBtn").textContent=hasBackend?"Submit request":"Try submission (preview)";
+ $("formError").textContent="";setField(activeField||"firstName",false);
+}
+$("contactBack").onclick=()=>{if(!sending){clearForm();show(state.assistance?"recommendations":"estimate")}};
+const fieldIds=["firstName","lastName","email","mobile"];
+function setField(id,focus=true){if(!fieldIds.includes(id))return;activeField=id;fieldIds.forEach(x=>$(x).classList.toggle("activeinput",x===id));shift=($(id).value.length===0&&id!=="email"&&id!=="mobile");renderKeyboard();if(focus)$(id).focus({preventScroll:true})}
+fieldIds.forEach(id=>{
+ $(id).addEventListener("focus",()=>setField(id,false));
+ $(id).addEventListener("input",()=>{if(id==="mobile")formatMobile();if(!sending)requestKey=""});
+});
+function formatMobile(){const n=$("mobile").value.replace(/\D/g,"").slice(0,10);$("mobile").value=n.length===0?"":n.length<=3?"("+n:n.length<=6?"("+n.slice(0,3)+") "+n.slice(3):"("+n.slice(0,3)+") "+n.slice(3,6)+"-"+n.slice(6)}
+function keyboardKey(k,label,kind){const b=el("button","key"+(kind?" "+kind:""),label??k);b.type="button";b.setAttribute("aria-label",k==="⌫"?"Backspace":k==="⇧"?"Shift":k===" "?"Space":label??k);b.addEventListener("pointerdown",e=>e.preventDefault());b.onclick=()=>keyAction(k);return b}
+function renderKeyboard(){
+ const kb=$("keyboard");kb.replaceChildren();const title=el("p","","Touch keyboard · "+({firstName:"First name",lastName:"Last name",email:"Email address",mobile:"Mobile number"}[activeField]||""));kb.append(title);
+ let rows=activeField==="mobile"?[["1","2","3"],["4","5","6"],["7","8","9"],["Clear","0","⌫"],["Next"]]:[["1","2","3","4","5","6","7","8","9","0"],"qwertyuiop".split(""),"asdfghjkl".split(""),["⇧",..."zxcvbnm".split(""),"⌫"],activeField==="email"?["@","_","-",".",".com","Clear","Next"]:["-","'"," ","Clear","Next"]];
+ for(const row of rows){let r=el("div","keyrow");for(let k of row){const wide=["Next","Clear","⌫","⇧",".com"].includes(k)?"wide":k===" "?"space":"";const special=k==="Next"?"wide accent":wide;const lab=k===" "?"Space":k==="Next"?"Next →":k==="⇧"?"Shift":(shift&&/^[a-z]$/.test(k)?k.toUpperCase():k);r.append(keyboardKey(k,lab,special))}kb.append(r)}
+}
+function keyAction(k){
+ if(!activeField||sending)return;
+ const input=$(activeField);const isMobile=activeField==="mobile";
+ if(k==="Next"){const i=fieldIds.indexOf(activeField);if(i<fieldIds.length-1)setField(fieldIds[i+1]);else{$("smsConsent").focus();}return}
+ if(k==="⇧"){shift=!shift;renderKeyboard();return}
+ if(k==="Clear"){input.value="";requestKey="";return}
+ if(isMobile){let digits=input.value.replace(/\D/g,"");digits=k==="⌫"?digits.slice(0,-1):(digits+k).replace(/\D/g,"").slice(0,10);input.value=digits;formatMobile()}
+ else{const a=input.selectionStart??input.value.length,b=input.selectionEnd??a;let s=k==="⌫"?"":shift&&/^[a-z]$/.test(k)?k.toUpperCase():k;let start=k==="⌫"&&a===b?Math.max(0,a-1):a;const next=input.value.slice(0,start)+s+input.value.slice(b);if(next.length<=input.maxLength){input.value=next;try{input.setSelectionRange(start+s.length,start+s.length)}catch(_){} }if(shift&&/^[a-z]$/.test(k)){shift=false;renderKeyboard()}}
+ requestKey="";lastActivity=Date.now();
+}
+$("smsConsent").addEventListener("change",()=>{requestKey=""});
+function payload(){
+ return {requestId:requestKey,sessionId,firstName:$("firstName").value.trim(),lastName:$("lastName").value.trim(),email:$("email").value.trim(),mobile:$("mobile").value.replace(/\D/g,""),smsConsent:$("smsConsent").checked,consentVersion:"2026-12-26-v1",property:state.property,rooms:state.rooms,roomLabel:state.roomLabel||"",items:state.items.map(id=>itemList.find(x=>x[0]===id)[2]),garage:state.garage,access:state.access,estimatedArea:estimateSpace(),unitId:state.assistance?"":state.unitId,moveDate:state.assistance?"":state.date,quoteTotal:state.quote?.total??null,quoteMonthly:state.quote?.monthly??null,catalogVersion:config.version,assistance:state.assistance};
+}
+function validate(p){
+ if(!p.firstName||!p.lastName)return "Please enter your first and last name.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email))return "Please enter a valid email address.";
+ if(!/^\d{10}$/.test(p.mobile))return "Please enter a 10-digit mobile number.";
+ return "";
+}
+function setSending(x){sending=x;$("submitBtn").disabled=x;$("contactBack").disabled=x;$("homeBtn").disabled=x;$("submitBtn").textContent=x?"Sending…":hasBackend?"Submit request":"Try submission (preview)"}
+function finished(result,preview=false){
+ setSending(false);const name=$("firstName").value.trim();clearForm();
+ $("successTitle").textContent="Thank you, "+name+"!";
+ $("successText").textContent=preview?"Preview complete. No email was sent and no reservation was made.":"Your inquiry has been sent to the Aldine office. A team member will follow up to confirm your rental details. No payment was taken.";
+ $("refNumber").textContent=preview?"Preview only":("Request reference: "+result.reference);
+ state=freshState();sessionId="";requestKey="";show("success");
+}
+$("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();if(sending)return;
+ if(!requestKey)requestKey=crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+ const p=payload(),err=validate(p);$("formError").textContent=err;if(err)return;
+ if(!hasBackend){finished({reference:"PREVIEW"},true);return}
+ setSending(true);
+ google.script.run.withSuccessHandler(r=>{
+  if(r?.ok){finished(r);return}
+  setSending(false);$("formError").textContent=r?.message||"Unable to send your request. Please ask the office for assistance.";
+  if(r?.refresh){state.quote=null;requestKey="";loadCatalog();$("formError").textContent+=" Please go back to review an updated estimate.";$("submitBtn").disabled=true;}
+ }).withFailureHandler(()=>{setSending(false);$("formError").textContent="We could not confirm delivery. Tap Submit request to retry, or ask the office for assistance."}).submitRentalRequest(p);
+});
+$("doneBtn").onclick=reset;$("continueBtn").onclick=()=>{lastActivity=Date.now();idleStarted=0;$("idleModal").classList.add("hide")};$("resetBtn").onclick=reset;
+["pointerdown","keydown","input"].forEach(evt=>document.addEventListener(evt,()=>{if(!idleStarted)lastActivity=Date.now()},{passive:true}));
+setInterval(()=>{if(current==="home"||sending)return;const now=Date.now();if(closingAt&&now>=closingAt){reset();return}if(current==="success")return;if(!idleStarted&&now-lastActivity>=120000){idleStarted=now;$("confirmModal").classList.add("hide");$("idleModal").classList.remove("hide")}if(idleStarted){let seconds=Math.max(0,20-Math.floor((now-idleStarted)/1000));$("idleMessage").textContent="This session will reset for your privacy in "+seconds+" seconds.";if(!seconds)reset()}},1000);
+setInterval(()=>{if(current==="home")loadCatalog()},300000);
+loadCatalog();
+</script>
+</body>
+</html>
