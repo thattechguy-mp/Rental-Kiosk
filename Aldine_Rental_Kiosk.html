@@ -72,6 +72,46 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;f
 @media(max-width:620px){.floorSign{width:115px;min-height:110px;padding:7px 5px}.floorHeadline{gap:4px}.floorHeadline strong{font-size:1.9rem}.floorHeadline span{font-size:.69rem}.floorCaption{font-size:.65rem}.floorSymbols{gap:8px;height:39px}.unitTop{gap:12px}.chip[data-access="Climate"]{flex:0 1 auto}}
 @media(max-height:800px) and (min-width:901px){.floorSign{min-height:116px}.unitTop{min-height:135px;padding-top:13px;padding-bottom:13px}.climateHint{margin-top:6px}}
 
+
+/* Version 1.2: recognizable selection summary beside the recommended spaces. */
+.resultsLayout{display:flex;flex-direction:column;gap:14px;max-width:1320px;width:100%;margin:0 auto;align-items:stretch}
+.resultsLayout .resultgrid{max-width:none;width:100%;margin:0 auto}
+.selectionPanel{order:-1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px 18px;box-shadow:var(--shadow)}
+.selectionHeader{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.selectionHeader h3{font-size:1.06rem;letter-spacing:-.015em;color:var(--navy);font-weight:800}
+.selectionEdit{background:#eaf5f9;color:#08688d;font-size:.86rem;font-weight:750;padding:10px 15px;min-height:44px;flex:none;border-radius:12px}
+.selectionEdit:hover,.selectionEdit:active{background:#d9eff8}
+.selectionContext{font-size:.82rem;color:var(--muted);line-height:1.4;font-weight:600;margin:4px 0 11px}
+.selectionList{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.selectionItem{min-width:0;background:#f4f8fa;border:1px solid #e3edf2;border-radius:10px;padding:6px 9px;display:flex;gap:8px;align-items:center;line-height:1.22;font-size:.86rem;font-weight:650;color:var(--text)}
+.selectionIcon{display:grid;place-items:center;width:25px;height:25px;flex:none;font-size:20px;line-height:1}
+.selectionNone{font-size:.85rem;color:var(--muted);line-height:1.4}
+@media(min-width:1200px){
+ .resultsLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,232px);gap:17px;align-items:start}
+ .selectionPanel{order:0;padding:14px}
+ .selectionList{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .selectionItem{padding:5px 7px;min-height:34px}
+ .resultsLayout .unitTop{gap:12px;padding:16px 17px;min-height:137px}
+ .resultsLayout .unitTop h3{font-size:clamp(1.85rem,3.08vw,2.8rem)}
+ .resultsLayout .floorSign{width:126px;min-height:114px}
+ .resultsLayout .floorHeadline strong{font-size:2.25rem}
+ .resultsLayout .unitMain{padding:18px 17px}
+}
+@media(min-width:1200px) and (max-width:1360px){
+ .resultsLayout{grid-template-columns:minmax(0,1fr) minmax(190px,210px);gap:14px}
+ .resultsLayout .floorSign{width:115px;padding:7px 5px;min-height:108px}
+ .resultsLayout .floorHeadline strong{font-size:2.04rem}
+ .resultsLayout .floorHeadline span{font-size:.72rem}
+ .resultsLayout .floorCaption{font-size:.65rem}
+ .resultsLayout .unitTop .accessLabel{font-size:.93rem}
+}
+@media(max-width:620px){
+ .selectionPanel{padding:12px 14px;border-radius:16px}
+ .selectionItem{font-size:.8rem;padding:5px 8px;gap:5px}
+ .selectionIcon{width:23px;height:23px;font-size:18px}
+ .selectionHeader h3{font-size:1rem}
+}
+
 </style>
 </head>
 <body>
@@ -90,7 +130,20 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;f
 <section class="page" id="items"><div class="pagehead"><h2>What are you bringing?</h2><p>Tap everything that sounds like you. You can also skip this.</p></div><div class="itemsgrid" id="itemOptions"></div>
 <div class="detailsgrid"><div id="garageWrap"><h3>Garage contents to store?</h3><div class="chips" id="garageOptions"></div></div><div><h3>Preferred storage type</h3><div class="chips" id="accessOptions"></div><p id="climateHint" class="climateHint hide" aria-live="polite"></p></div></div>
 <div class="actionbar"><button class="secondary" data-back="rooms">← Back</button><button id="resultsBtn" class="primary">Find my storage space →</button></div></section>
-<section class="page" id="recommendations"><div class="pagehead"><h2>Spaces for your belongings</h2><p id="fitSubtitle"></p></div><div id="resultOptions" class="resultgrid"></div><p class="sourceNote" id="rateNote"></p><div class="actionbar"><button class="secondary" data-back="items">← Back</button><button class="secondary" id="helpBtn">Ask the office</button></div></section>
+<section class="page" id="recommendations">
+<div class="pagehead"><h2>Spaces for your belongings</h2><p id="fitSubtitle"></p></div>
+<div class="resultsLayout">
+<div id="resultOptions" class="resultgrid"></div>
+<aside class="selectionPanel" aria-labelledby="selectedBelongingsTitle">
+<div class="selectionHeader"><h3 id="selectedBelongingsTitle">Your belongings</h3><button class="selectionEdit" type="button" data-back="items">Edit</button></div>
+<p id="selectionContext" class="selectionContext"></p>
+<ul id="selectedBelongings" class="selectionList"></ul>
+<p id="selectionNone" class="selectionNone hide">No specific items selected.</p>
+</aside>
+</div>
+<p class="sourceNote" id="rateNote"></p>
+<div class="actionbar"><button class="secondary" data-back="items">← Back</button><button class="secondary" id="helpBtn">Ask the office</button></div>
+</section>
 <section class="page" id="estimate"><div class="pagehead"><h2>Your move-in estimate</h2><p>Choose your move-in date and review the estimated charges.</p></div><div class="estimateLayout">
 <div class="panel"><div class="estimateUnit"><div class="space-icon" aria-hidden="true"><div class="door"></div></div><div><h3 id="estUnit"></h3><p id="estType"></p><p id="estRate"></p></div></div><div class="field"><label class="fieldlabel" for="moveDate">Move-in date</label><input type="date" id="moveDate"></div><div class="field"><label class="fieldlabel">Insurance / coverage</label><p id="coverageDisplay" class="muted"></p></div><div class="miniOffer" id="promoDisplay"></div><p class="note">This estimate is not a lease or a guaranteed reservation. The office will confirm unit availability, coverage details, rates, promotions and all fees before move-in.</p><div id="dateError" class="error" role="alert"></div></div>
 <div class="panel"><div class="summaryTop"><div><small>Estimated due at move-in</small><div class="total" id="due">—</div></div><div><small>Normal monthly total</small><div class="monthly" id="monthly">—</div></div></div><div id="period" class="note"></div><div id="breakdown" class="lines"></div></div>
@@ -230,6 +283,7 @@ function show(id){
  $("progress").replaceChildren(...pages.map((_,i)=>el("span",i<=pages.indexOf(id)?"on":"")));
  $("footerStatus").textContent=hasBackend?(dataReady?"Office rental request":"Rates awaiting office confirmation"):"Standalone preview • No emails sent";
  window.scrollTo(0,0);lastActivity=Date.now();idleStarted=0;$("idleModal").classList.add("hide");
+ if(id==="home")renderSelectedBelongings();
  if(id==="rooms")renderRooms();if(id==="items")renderItems();if(id==="recommendations")renderResults();
  if(id==="estimate")renderEstimate();if(id==="contact")renderContact();
  if(id==="success")closingAt=Date.now()+45000;else closingAt=0;
@@ -316,7 +370,21 @@ function unitCard(u,i){
  const button=el("button","primary","View move-in estimate →");button.onclick=()=>{state.unitId=u.id;state.assistance=false;state.quote=null;requestKey="";show("estimate")};
  main.append(button);b.append(top,main);return b;
 }
+function renderSelectedBelongings(){
+ const list=$("selectedBelongings");
+ const choices=itemList.filter(([id])=>state.items.includes(id));
+ const context=[state.property,state.roomLabel||(state.rooms?state.rooms+" "+(state.rooms===1?"room":"rooms"):"")].filter(Boolean);
+ if(state.property==="House"&&state.garage>0)context.push(state.garage+"-car garage contents");
+ $("selectionContext").textContent=context.join(" · ");
+ list.replaceChildren(...choices.map(([id,icon,label])=>{
+  const item=el("li","selectionItem"),symbol=el("span","selectionIcon",icon);
+  symbol.setAttribute("aria-hidden","true");
+  item.append(symbol,el("span","",label));return item;
+ }));
+ $("selectionNone").classList.toggle("hide",choices.length>0);
+}
 function renderResults(){
+ renderSelectedBelongings();
  const need=estimateSpace();$("fitSubtitle").textContent="Suggested starting size: about "+need+" sq ft · actual space needed may vary.";
  const grid=$("resultOptions");grid.replaceChildren();grid.classList.toggle("single",true);
  if(hasBackend&&!dataReady){
