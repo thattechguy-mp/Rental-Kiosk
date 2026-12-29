@@ -31,6 +31,47 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;f
 @media(max-width:620px){#topbar{height:70px;padding:0 13px;gap:9px}.brandMark{width:37px;height:37px;font-size:25px;border-radius:10px}.brandText{font-size:16px}.brandText small{font-size:10px}.topactions{gap:5px}.quiet{padding:10px 12px;font-size:.8rem}.progress{max-width:80px}.page:not(#home){padding:24px 16px}.homeinner{padding:105px 20px 120px}.heroButton{border-radius:24px;padding:21px 17px;gap:12px;font-size:clamp(2.7rem,10vw,4rem)}.heroButton .circle{width:54px;height:54px}.homebar .brandText{font-size:18px}.homebar{padding:21px}.homefoot{padding:19px;font-size:12px}.location{display:none}.choicegrid,.resultgrid,.estimateLayout{grid-template-columns:1fr}.choice{min-height:145px;display:grid;grid-template-columns:105px 1fr;gap:8px 18px;text-align:left;align-items:center}.choice .choiceArt{height:95px;grid-row:span 2;margin:0;font-size:57px}.choice strong{align-self:end;font-size:1.55rem}.choice p{align-self:start;margin:0}.roomgrid{gap:8px}.roomcard{min-height:116px;padding:12px 5px}.roomcard strong{font-size:2.7rem}.pagehead{margin-bottom:21px}.itemsgrid{grid-template-columns:repeat(2,1fr);gap:8px}.item{min-height:93px;padding:10px}.detailsgrid{grid-template-columns:1fr;gap:17px}.chip{min-height:48px;padding:8px 12px;font-size:.92rem}.actionbar{gap:9px;margin-top:22px}.primary,.secondary{padding:15px;min-height:54px;font-size:1rem}.unitTop{min-height:100px}.unitMain{gap:10px}.contactFields{gap:9px}.keyboard{padding:8px;gap:6px}.key{min-height:40px;border-radius:6px;font-size:.9rem}.keyboard .keyrow{gap:3px}.key.wide{font-size:.67rem}#footer{font-size:.7rem;padding:12px 15px;flex-wrap:wrap}.homefoot .dots{display:none}}
 @media(max-height:800px) and (min-width:901px){#topbar{height:70px}.page:not(#home){padding-top:25px;padding-bottom:20px}.pagehead{margin-bottom:17px}h2{font-size:2.5rem}.item{min-height:90px;padding:11px 8px}.item .emoji{font-size:29px}.detailsgrid{margin-top:18px}.actionbar{margin-top:20px}.choice{min-height:210px}.roomcard{min-height:125px}#contact .pagehead{margin-bottom:15px}.contactLayout .panel{padding:17px}.key{min-height:47px}.panel{padding:20px}.summaryTop{margin:-20px -20px 15px;padding:18px 20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#home .hero-slide:first-child{opacity:1}}
+
+/* Version 1.1: touchscreen wayfinding and storage guidance */
+.heroButton .circle{display:grid;place-items:center;line-height:1;letter-spacing:normal}
+.heroArrow{display:block;width:51%;height:46%;background:white;clip-path:polygon(0 39%,59% 39%,59% 13%,100% 50%,59% 87%,59% 61%,0 61%)}
+.climateHint{margin-top:8px;font-size:.83rem;font-weight:650;line-height:1.35;color:var(--green)}
+.climateHint.override{color:#89571c}
+.chip[data-access="Climate"]{flex:1;min-width:155px;white-space:normal;line-height:1.15}
+.chip[data-access="Climate"] small{display:block;font-size:.72rem;font-weight:600;margin-top:4px}
+.floorSign{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:142px;min-height:124px;align-self:stretch;border-radius:13px;border:2px solid #91b7c8;background:#fff;color:#113c56;padding:9px 8px;text-align:center}
+.floorSign.upper{color:white;border-color:#126b96;background:#126b96}
+.floorHeadline{display:flex;align-items:baseline;justify-content:center;gap:5px;white-space:nowrap;font-weight:800;letter-spacing:-.045em;line-height:1}
+.floorHeadline strong{font-size:2.45rem;letter-spacing:-.065em}.floorHeadline strong sup{font-size:.42em;vertical-align:super;margin-left:2px;letter-spacing:0}
+.floorHeadline span{font-size:.83rem;letter-spacing:.04em;text-transform:uppercase}
+.floorSymbols{height:41px;display:flex;align-items:center;justify-content:center;gap:13px}
+.floorCaption{font-weight:750;font-size:.71rem;line-height:1.2;letter-spacing:.015em;white-space:nowrap}
+.stairsIcon{height:36px;width:43px;display:inline-grid;place-items:center;position:relative;color:inherit;flex:none}
+.stairsSteps{position:absolute;left:0;bottom:1px;width:33px;height:30px;background:currentColor;clip-path:polygon(0 84%,20% 84%,20% 65%,40% 65%,40% 45%,60% 45%,60% 25%,80% 25%,80% 5%,100% 5%,100% 21%,88% 21%,88% 41%,68% 41%,68% 61%,48% 61%,48% 81%,28% 81%,28% 100%,0 100%)}
+.stairsArrow{position:absolute;line-height:1;font-size:19px;font-weight:900;right:0;bottom:0;transform:translate(2px,2px)}
+.stairsIcon.up .stairsArrow{top:-5px;right:0;bottom:auto;transform:translate(3px,-1px)}
+.elevatorIcon{display:block;position:relative;width:29px;height:31px;border:2.5px solid currentColor;border-radius:3px;margin-top:7px;flex:none}
+.elevatorIcon:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid currentColor}
+.elevatorIcon:after{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:4px;border:1px solid currentColor;border-radius:1px;opacity:.8}
+.elevatorArrows{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-weight:900;font-size:12px;line-height:1;white-space:nowrap}
+.unitTop>div:last-child{flex:1;min-width:0}.unitTop .accessLabel{line-height:1.35;margin-top:7px}
+.climateOverlay{z-index:22}
+#idleModal{z-index:25}
+.climateOverlay .modal{max-width:620px;width:100%;padding:clamp(20px,3.5vw,35px);max-height:calc(100dvh - 32px);overflow:auto;text-align:left}
+.climateOverlay .modal h2{font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.14;letter-spacing:-.025em}
+.climateOverlay .modal p{margin:14px 0 18px;color:var(--text);font-size:1.01rem;line-height:1.48}
+.climateOverlay .modal .primary,.climateOverlay .modal .secondary{width:100%;min-height:52px;padding:13px 16px;margin:0}
+.climateOverlay .modal .secondary{margin-top:9px}
+.advisoryMark{display:grid;place-items:center;background:#dff4fc;color:var(--blue);border-radius:14px;width:48px;height:48px;font-size:25px;font-weight:800;margin-bottom:15px}
+.advisoryMark.warn{background:#fff0d8;color:#96621d}
+.storageTips{background:#f3f7f9;border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:17px}
+.storageTips h3{font-size:1rem;margin:0 0 7px}
+.storageTips ul{margin:0;padding-left:20px;font-size:.94rem;line-height:1.4;color:var(--text)}
+.storageTips li+li{margin-top:5px}
+.climateOverlay .modal .advisoryFoot{font-size:.83rem;color:var(--muted);margin:0 0 17px}
+@media(max-width:620px){.floorSign{width:115px;min-height:110px;padding:7px 5px}.floorHeadline{gap:4px}.floorHeadline strong{font-size:1.9rem}.floorHeadline span{font-size:.69rem}.floorCaption{font-size:.65rem}.floorSymbols{gap:8px;height:39px}.unitTop{gap:12px}.chip[data-access="Climate"]{flex:0 1 auto}}
+@media(max-height:800px) and (min-width:901px){.floorSign{min-height:116px}.unitTop{min-height:135px;padding-top:13px;padding-bottom:13px}.climateHint{margin-top:6px}}
+
 </style>
 </head>
 <body>
@@ -40,14 +81,14 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;f
 <section class="page active" id="home" aria-labelledby="startTitle">
 <div class="hero-slide" aria-hidden="true"></div><div class="hero-slide" aria-hidden="true"></div><div class="hero-slide" aria-hidden="true"></div><div class="hero-overlay"></div>
 <div class="homebar"><div class="brand"><div class="brandMark" aria-hidden="true">✓</div><div class="brandText">Right Move Storage<small>Aldine</small></div></div><p class="location">21667 Aldine Westfield Road<br>Humble, Texas</p></div>
-<div class="homeinner"><p class="welcome">Let's find the right space for you.</p><button class="heroButton" id="startBtn"><span id="startTitle">What are you<br>needing to store?</span><span class="circle" aria-hidden="true">→</span></button><p class="heroSub">Tell us what you're storing and we'll help you find a space that fits.</p></div>
+<div class="homeinner"><p class="welcome">Let's find the right space for you.</p><button class="heroButton" id="startBtn"><span id="startTitle">What are you<br>needing to store?</span><span class="circle" aria-hidden="true"><span class="heroArrow"></span></span></button><p class="heroSub">Tell us what you're storing and we'll help you find a space that fits.</p></div>
 <div class="homefoot"><span>Touch the screen to get started</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Right Move Storage – Aldine</span></div>
 </section>
 <section class="page" id="property"><div class="pagehead"><h2>Where are you moving from?</h2><p>Select the space you're storing items from.</p></div>
 <div class="choicegrid"><button class="choice" data-property="House"><div class="choiceArt" aria-hidden="true">🏡</div><strong>House</strong><p>Furniture, rooms and garage contents</p><span class="go">→</span></button><button class="choice" data-property="Apartment"><div class="choiceArt" aria-hidden="true">🏢</div><strong>Apartment</strong><p>Studio, apartment or condo</p><span class="go">→</span></button></div><div class="actionbar"><button class="secondary" data-back="home">← Back</button><span></span></div></section>
 <section class="page" id="rooms"><div class="pagehead"><h2>How many rooms are you storing?</h2><p>Count the rooms whose contents will go into storage.</p></div><div class="roomgrid" id="roomOptions"></div><div class="actionbar"><button class="secondary" data-back="property">← Back</button><span></span></div></section>
 <section class="page" id="items"><div class="pagehead"><h2>What are you bringing?</h2><p>Tap everything that sounds like you. You can also skip this.</p></div><div class="itemsgrid" id="itemOptions"></div>
-<div class="detailsgrid"><div id="garageWrap"><h3>Garage contents to store?</h3><div class="chips" id="garageOptions"></div></div><div><h3>Preferred storage type</h3><div class="chips" id="accessOptions"></div></div></div>
+<div class="detailsgrid"><div id="garageWrap"><h3>Garage contents to store?</h3><div class="chips" id="garageOptions"></div></div><div><h3>Preferred storage type</h3><div class="chips" id="accessOptions"></div><p id="climateHint" class="climateHint hide" aria-live="polite"></p></div></div>
 <div class="actionbar"><button class="secondary" data-back="rooms">← Back</button><button id="resultsBtn" class="primary">Find my storage space →</button></div></section>
 <section class="page" id="recommendations"><div class="pagehead"><h2>Spaces for your belongings</h2><p id="fitSubtitle"></p></div><div id="resultOptions" class="resultgrid"></div><p class="sourceNote" id="rateNote"></p><div class="actionbar"><button class="secondary" data-back="items">← Back</button><button class="secondary" id="helpBtn">Ask the office</button></div></section>
 <section class="page" id="estimate"><div class="pagehead"><h2>Your move-in estimate</h2><p>Choose your move-in date and review the estimated charges.</p></div><div class="estimateLayout">
@@ -62,6 +103,28 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}.page{display:none;f
 </div>
 <div id="idleModal" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="idleTitle"><div class="modal"><h2 id="idleTitle">Still there?</h2><p id="idleMessage">This session will reset for your privacy.</p><button class="primary" id="continueBtn">Continue my request</button><button class="secondary" id="resetBtn" style="margin-top:10px">Start over</button></div></div>
 <div id="confirmModal" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal"><h2 id="confirmTitle">Start over?</h2><p>Your selections and any contact details will be cleared.</p><button class="primary" id="yesReset">Start over</button><button class="secondary" id="noReset" style="margin-top:10px">Keep going</button></div></div>
+
+<div id="climateRecommendModal" class="overlay climateOverlay hide" role="dialog" aria-modal="true" aria-labelledby="climateRecommendTitle" aria-describedby="climateRecommendText"><div class="modal">
+<div class="advisoryMark" aria-hidden="true">✓</div>
+<h2 id="climateRecommendTitle">Heated &amp; Cooled recommended</h2>
+<p id="climateRecommendText">We recommend storing your selected items inside our Heated &amp; Cooled (climate-controlled) spaces for better protection from temperature changes and moisture. We've selected this storage type for you.</p>
+<button class="primary" id="keepClimate" type="button">Continue with Heated &amp; Cooled</button>
+<button class="secondary" id="considerOther" type="button">Consider other storage types</button>
+</div></div>
+<div id="climateWarningModal" class="overlay climateOverlay hide" role="dialog" aria-modal="true" aria-labelledby="climateWarningTitle" aria-describedby="climateWarningText"><div class="modal">
+<div class="advisoryMark warn" aria-hidden="true">!</div>
+<h2 id="climateWarningTitle">Before choosing other storage</h2>
+<p id="climateWarningText">Non-climate-controlled spaces may experience heat, cold and humidity changes. Moisture and condensation can contribute to mold, mildew, warping, rust and damage to mattresses, furniture, electronics and other sensitive belongings.</p>
+<div class="storageTips"><h3>Help protect your belongings</h3><ul>
+<li>Clean and fully dry items before storing.</li>
+<li>Keep boxes and furniture off the floor and allow space for airflow.</li>
+<li>Use breathable furniture covers; avoid trapping moisture under airtight covers.</li>
+<li>Use suitable moisture absorbers and check your belongings regularly.</li>
+</ul></div>
+<p class="advisoryFoot">These precautions may reduce risk, but cannot guarantee protection from damage. Heated &amp; Cooled storage is still recommended for your selected items.</p>
+<button class="primary" id="returnToClimate" type="button">Keep Heated &amp; Cooled</button>
+<button class="secondary" id="acceptOther" type="button">I understand — show other options</button>
+</div></div>
 <script>
 "use strict";
 /* Standalone preview uses published rate snapshot; deployment retrieves the office-maintained Google Sheet. */
@@ -106,12 +169,63 @@ const area=u=>u.w*u.d;
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 let config={settings:PREVIEW_SETTINGS,units:PREVIEW_ROWS.map(asUnit),version:"preview",source:"preview"};
 let dataReady=!hasBackend, loading=false, current="home", sending=false, activeField=null, shift=true, lastActivity=Date.now(), idleStarted=0, closingAt=0, sessionId="", requestKey="";
-const freshState=()=>({property:null,rooms:0,items:[],garage:0,access:"Any",unitId:null,date:iso(new Date()),quote:null,assistance:false});
+const freshState=()=>({property:null,rooms:0,items:[],garage:0,access:"Any",climateOverride:false,autoClimate:false,accessBeforeClimate:"Any",unitId:null,date:iso(new Date()),quote:null,assistance:false});
 let state=freshState();
 const pages=["property","rooms","items","recommendations","estimate","contact"];
 const itemList=[["bed","🛏️","Beds & mattresses",25],["sofa","🛋️","Sofa & chairs",35],["table","🪑","Tables & dining",22],["dresser","🗄️","Dressers & cabinets",25],["appliances","🧺","Appliances",30],["boxes","📦","Boxes & totes",20],["electronics","🖥️","TV & electronics",12],["tools","🧰","Tools & equipment",25]];
+const climateSensitiveItems=new Set(["bed","sofa","table","dresser","appliances","boxes","electronics"]);
+let pendingAccess=null;
+function needsClimate(){return state.items.some(id=>climateSensitiveItems.has(id))}
+function closeClimateDialogs(){
+ $("climateRecommendModal").classList.add("hide");$("climateWarningModal").classList.add("hide");$("app").inert=false;pendingAccess=null;
+}
+function openClimateDialog(id,focusId){
+ $("climateRecommendModal").classList.add("hide");$("climateWarningModal").classList.add("hide");
+ $("app").inert=true;$(id).classList.remove("hide");$(focusId).focus({preventScroll:true});
+}
+function openClimateWarning(access){
+ pendingAccess=access;
+ $("acceptOther").textContent=access==="Drive"?"I understand — show drive-up options":"I understand — show other options";
+ openClimateDialog("climateWarningModal","returnToClimate");
+}
+function keepRecommendedClimate(){
+ state.access="Climate";state.climateOverride=false;closeClimateDialogs();renderItems();
+ $("accessOptions").querySelector('[data-access="Climate"]')?.focus({preventScroll:true});
+}
+function toggleItem(id){
+ const before=needsClimate();
+ state.items=state.items.includes(id)?state.items.filter(x=>x!==id):[...state.items,id];
+ const after=needsClimate();
+ if(after&&!before){
+  state.accessBeforeClimate=state.access;state.autoClimate=state.access!=="Climate";state.access="Climate";state.climateOverride=false;
+  renderItems();openClimateDialog("climateRecommendModal","keepClimate");return;
+ }
+ if(before&&!after){if(state.autoClimate&&state.access==="Climate")state.access=state.accessBeforeClimate;state.autoClimate=false;state.climateOverride=false;}
+ renderItems();$("itemOptions").querySelector('[data-item="'+id+'"]')?.focus({preventScroll:true});
+}
+function chooseAccess(access){
+ if(access==="Climate"){
+  state.access="Climate";state.autoClimate=false;state.climateOverride=false;renderItems();return;
+ }
+ if(needsClimate()&&!state.climateOverride){openClimateWarning(access);return;}
+ state.access=access;state.autoClimate=false;renderItems();
+}
+$("keepClimate").onclick=keepRecommendedClimate;
+$("returnToClimate").onclick=keepRecommendedClimate;
+$("considerOther").onclick=()=>openClimateWarning("Any");
+$("acceptOther").onclick=()=>{
+ const selected=pendingAccess||"Any";state.access=selected;state.autoClimate=false;state.climateOverride=true;
+ closeClimateDialogs();renderItems();$("accessOptions").querySelector('[data-access="'+selected+'"]')?.focus({preventScroll:true});
+};
+document.addEventListener("keydown",event=>{
+ if(!$("climateRecommendModal").classList.contains("hide")||!$("climateWarningModal").classList.contains("hide")){
+  if(!$("idleModal").classList.contains("hide"))return;
+  if(event.key==="Escape"){event.preventDefault();keepRecommendedClimate();}
+  else if(event.key==="Tab"){const modal=!$("climateWarningModal").classList.contains("hide")?$("climateWarningModal"):$("climateRecommendModal");const buttons=Array.from(modal.querySelectorAll("button"));if(event.shiftKey&&document.activeElement===buttons[0]){event.preventDefault();buttons[buttons.length-1].focus()}else if(!event.shiftKey&&document.activeElement===buttons[buttons.length-1]){event.preventDefault();buttons[0].focus()}}
+ }
+});
 function show(id){
- current=id;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ closeClimateDialogs();current=id;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  $("topbar").classList.toggle("hide",id==="home");$("footer").classList.toggle("hide",id==="home");
  $("progress").replaceChildren(...pages.map((_,i)=>el("span",i<=pages.indexOf(id)?"on":"")));
  $("footerStatus").textContent=hasBackend?(dataReady?"Office rental request":"Rates awaiting office confirmation"):"Standalone preview • No emails sent";
@@ -136,16 +250,21 @@ $("startBtn").addEventListener("click",begin);
 $("homeBtn").addEventListener("click",()=>{if(!sending)$("confirmModal").classList.remove("hide")});
 $("yesReset").onclick=reset;$("noReset").onclick=()=>$("confirmModal").classList.add("hide");
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{if(!sending){if(b.dataset.back==="home")reset();else show(b.dataset.back)}});
-document.querySelectorAll("[data-property]").forEach(b=>b.onclick=()=>{if(state.property!==b.dataset.property){state.rooms=0;state.items=[];state.garage=0}state.property=b.dataset.property;show("rooms")});
+document.querySelectorAll("[data-property]").forEach(b=>b.onclick=()=>{if(state.property!==b.dataset.property){state.rooms=0;state.items=[];state.garage=0;state.access="Any";state.climateOverride=false;state.autoClimate=false;state.accessBeforeClimate="Any"}state.property=b.dataset.property;show("rooms")});
 function renderRooms(){
  const opts=state.property==="Apartment"?[["Studio",1],["1 room",1],["2 rooms",2],["3 rooms",3],["4 rooms",4],["5+ rooms",5]]:[["1 room",1],["2 rooms",2],["3 rooms",3],["4 rooms",4],["5 rooms",5],["6+ rooms",6]];
  $("roomOptions").replaceChildren(...opts.map(([label,n])=>{const b=el("button","roomcard"+(state.rooms===n&&state.roomLabel===label?" selected":""));b.type="button";b.append(el("strong","",label==="Studio"?"Studio":label.split(" ")[0]),el("span","",label==="Studio"?"Apartment":label.replace(/^\S+ /,"")));b.onclick=()=>{state.rooms=n;state.roomLabel=label;show("items")};return b}));
 }
 function renderItems(){
- $("itemOptions").replaceChildren(...itemList.map(([id,icon,label])=>{const b=el("button","item"+(state.items.includes(id)?" selected":""));b.setAttribute("aria-pressed",String(state.items.includes(id)));b.append(el("span","emoji",icon),el("span","",label));b.onclick=()=>{state.items=state.items.includes(id)?state.items.filter(x=>x!==id):[...state.items,id];renderItems()};return b}));
+ $("itemOptions").replaceChildren(...itemList.map(([id,icon,label])=>{const b=el("button","item"+(state.items.includes(id)?" selected":""));b.dataset.item=id;b.setAttribute("aria-pressed",String(state.items.includes(id)));b.append(el("span","emoji",icon),el("span","",label));b.onclick=()=>toggleItem(id);return b}));
  $("garageWrap").classList.toggle("hide",state.property!=="House");if(state.property!=="House")state.garage=0;
  chipGroup("garageOptions",[[0,"None"],[1,"1-car"],[2,"2-car"]],state.garage,v=>{state.garage=v;renderItems()});
- chipGroup("accessOptions",[["Any","Any type"],["Climate","Climate controlled"],["Drive","Drive-up"]],state.access,v=>{state.access=v;renderItems()});
+ $("accessOptions").replaceChildren(...[["Any","Any type"],["Climate","Heated & Cooled"],["Drive","Drive-up"]].map(([value,label])=>{
+  const b=el("button","chip"+(value===state.access?" selected":""),label);b.dataset.access=value;b.type="button";b.setAttribute("aria-pressed",String(value===state.access));
+  if(value==="Climate")b.append(el("small","","Climate controlled"));b.onclick=()=>chooseAccess(value);return b;
+ }));
+ const hint=$("climateHint");hint.classList.toggle("hide",!needsClimate());hint.classList.toggle("override",needsClimate()&&state.access!=="Climate");
+ hint.textContent=needsClimate()?(state.access==="Climate"?"Recommended for your selected belongings.":"Heated & Cooled is recommended; other storage types selected."):"";
 }
 function chipGroup(id,options,selected,onClick){
  $(id).replaceChildren(...options.map(([v,label])=>{const b=el("button","chip"+(v===selected?" selected":""),label);b.setAttribute("aria-pressed",String(v===selected));b.onclick=()=>onClick(v);return b}));
@@ -156,19 +275,39 @@ function estimateSpace(){
  const items=state.items.reduce((s,id)=>s+(itemList.find(x=>x[0]===id)?.[3]||0),0);
  return Math.ceil((Math.max(rooms,items)+[0,100,200][state.garage])/25)*25;
 }
+function isClimateAccess(access){return /\bclimate[\s-]*control(?:led)?\b|\bheated\s*(?:&|and)\s*cooled\b/i.test(String(access||""))}
+function matchesPreference(access,preference){return preference==="Any"||(preference==="Climate"?isClimateAccess(access):String(access||"").toLowerCase().includes("drive"))}
 function recommendations(){
  const need=estimateSpace();
- const matches=config.units.filter(u=>u.available&&area(u)>=need&&(state.access==="Any"||u.access.toLowerCase().includes(state.access.toLowerCase()))).sort((a,b)=>area(a)-area(b)||a.web-b.web);
+ const matches=config.units.filter(u=>u.available&&area(u)>=need&&matchesPreference(u.access,state.access)).sort((a,b)=>area(a)-area(b)||a.web-b.web);
  if(!matches.length)return [];
  const first=matches[0], same=matches.filter(u=>u.id!==first.id&&area(u)===area(first)&&u.access!==first.access);
  // Prefer an alternative access or floor at the same size, then the next size up.
- const alt=(state.access==="Any"?same.find(u=>u.access.toLowerCase().includes("climate")!==first.access.toLowerCase().includes("climate")):null)||same[0]||matches.find(u=>area(u)>area(first));
+ const alt=(state.access==="Any"?same.find(u=>isClimateAccess(u.access)!==isClimateAccess(first.access)):null)||same[0]||matches.find(u=>area(u)>area(first));
  return alt?[first,alt]:[first];
+}
+function floorNumber(access){
+ const text=String(access||"");if(/\b(?:2nd|second|2)\s*floor\b|\bfloor\s*2\b/i.test(text))return 2;
+ if(/\b(?:1st|first|1)\s*floor\b|\bfloor\s*1\b/i.test(text))return 1;
+ return 0;
+}
+function floorGraphic(floor){
+ const sign=el("div","floorSign"+(floor===2?" upper":""));
+ const title=el("div","floorHeadline"),number=el("strong","",String(floor));
+ number.append(el("sup","",floor===1?"st":"nd"));title.append(number,el("span","","FLOOR"));
+ const symbols=el("div","floorSymbols");symbols.setAttribute("aria-hidden","true");
+ if(floor===2){const elevator=el("span","elevatorIcon");elevator.append(el("span","elevatorArrows","▲▼"));symbols.append(elevator)}
+ const stairs=el("span","stairsIcon"+(floor===2?" up":""));stairs.append(el("span","stairsSteps"),el("span","stairsArrow",floor===2?"↗":"↙"));symbols.append(stairs);
+ sign.append(title,symbols,el("div","floorCaption",floor===2?"Elevator + stairs":"Downstairs"));return sign;
 }
 function unitCard(u,i){
  const b=el("article","unit"+(i===0?" highlight":""));
- const top=el("div","unitTop"), icon=el("div","space-icon");icon.setAttribute("aria-hidden","true");icon.append(el("div","door"));
- const label=el("div");label.append(el("div","fitlabel",i===0?"Suggested fit":"Another option"),el("h3","",size(u)),el("p","",u.access+" · "+area(u)+" sq ft"));top.append(icon,label);
+ const top=el("div","unitTop"), floor=floorNumber(u.access);let icon;
+ if(floor){icon=floorGraphic(floor)}else{icon=el("div","space-icon");icon.setAttribute("aria-hidden","true");icon.append(el("div","door"))}
+ const label=el("div"),climate=isClimateAccess(u.access);
+ const accessLabel=climate?"Heated & Cooled":floor?u.access.replace(/\s*[·,–-]?\s*(?:(?:1st|2nd|first|second|1|2)\s*floor|floor\s*[12])/i,"").trim():u.access;
+ label.append(el("div","fitlabel",i===0?"Suggested fit":"Another option"),el("h3","",size(u)),el("p","accessLabel",(accessLabel?accessLabel+" · ":"")+area(u)+" sq ft"));
+ top.append(icon,label);
  const main=el("div","unitMain");
  if(u.offer&&u.promo>0)main.append(el("div","offer",u.offer));
  const st=el("div","street");if(u.street>u.web){const del=el("del","",rate(u.street)+"/mo");st.append(del,document.createTextNode(" In-store / street rate"))}else st.textContent="In-store rate "+rate(u.street)+"/mo";
@@ -196,19 +335,22 @@ function calculate(u,date,settings){
  const count=days-day+1, rows=[];
  const add=(label,value)=>rows.push({label,value:cents(value)});
  const rent=u.web,coverage=settings.coverage,smart=u.smart,admin=settings.admin,lock=settings.lock,tax=settings.tax/100,p=u.promo;
- add("Rent prorated ("+count+"/"+days+" days)",rent*count/days);
- add("Coverage prorated ("+count+"/"+days+" days)",coverage*count/days);
  const start=new Date(y,m-1,day),end=new Date(y,m,0),next=new Date(y,m,1);
+ const monthName=d=>d.toLocaleDateString("en-US",{month:"long"});
+ const currentMonth=monthName(start),nextMonth=next.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ const proratedDays=count+" "+(count===1?"day":"days");
+ add(currentMonth+" rent prorated ("+proratedDays+")",rent*count/days);
+ add(currentMonth+" coverage prorated ("+proratedDays+")",coverage*count/days);
  let period="";
- if(day<=15){if(p>0)add("Rent promotion ("+Math.round(p*100)+"%)",-cents(rent*count/days*p));period="Current month: "+fmt(start)+" – "+fmt(end)+"."+(p>0?" Promotion applies to prorated rent.":"")}
- else{add("Next month rent",rent);if(p>0)add("Next month rent promotion ("+Math.round(p*100)+"%)",-cents(rent*p));add("Next month coverage",coverage);period="Current month: "+fmt(start)+" – "+fmt(end)+". Includes next month rent and coverage ("+fmt(next)+")."+(p>0?" Promotion applies to next month rent.":"")}
+ if(day<=15){if(p>0)add(currentMonth+" rent promotion ("+Math.round(p*100)+"%)",-cents(rent*count/days*p));period="Current billing period: "+fmt(start)+" – "+fmt(end)+"."+(p>0?" Promotion applies to "+currentMonth+" prorated rent.":"")}
+ else{add(nextMonth+" rent",rent);if(p>0)add(nextMonth+" rent promotion ("+Math.round(p*100)+"%)",-cents(rent*p));add(nextMonth+" coverage",coverage);period="Current billing period: "+fmt(start)+" – "+fmt(end)+". Includes "+nextMonth+" rent and coverage."+(p>0?" Promotion applies to "+nextMonth+" rent.":"")}
  add("Storage Defender / Smart Unit",smart);add("Administrative fee",admin);add("Cylinder lock",lock);add("Sales tax on cylinder lock ("+settings.tax+"%)",lock*tax);
  return {rows,total:cents(rows.reduce((a,b)=>a+b.value,0)),monthly:cents(rent+coverage+smart),period};
 }
 function currentUnit(){return config.units.find(u=>u.id===state.unitId&&u.available)}
 function renderEstimate(){
  const u=currentUnit();if(!u||(hasBackend&&!dataReady)){show("recommendations");return}
- $("estUnit").textContent=size(u)+" · "+area(u)+" sq ft";$("estType").textContent=u.access;
+ $("estUnit").textContent=size(u)+" · "+area(u)+" sq ft";$("estType").textContent=isClimateAccess(u.access)?u.access.replace(/climate[\s-]*control(?:led)?/i,"Heated & Cooled"):u.access;
  $("estRate").textContent=money(u.web)+"/month web rent (was "+money(u.street)+")";
  $("coverageDisplay").textContent=money(config.settings.coverage)+"/month · "+config.settings.coverageLabel;
  $("promoDisplay").textContent=u.promo>0?u.offer+" · applies to rent only.":"No rent promotion listed.";
@@ -225,7 +367,10 @@ function updateEstimate(){
 }
 $("moveDate").addEventListener("change",updateEstimate);
 $("rentBtn").onclick=()=>{if(state.quote){state.assistance=false;show("contact")}};
-$("resultsBtn").onclick=()=>show("recommendations");
+$("resultsBtn").onclick=()=>{
+ if(needsClimate()&&state.access!=="Climate"&&!state.climateOverride){openClimateWarning(state.access);return;}
+ show("recommendations");
+};
 $("helpBtn").onclick=()=>{state.unitId=null;state.quote=null;state.assistance=true;requestKey="";show("contact")};
 function renderContact(){
  $("consentText").textContent=SMS_TEXT;
@@ -260,7 +405,7 @@ function keyAction(k){
 }
 $("smsConsent").addEventListener("change",()=>{requestKey=""});
 function payload(){
- return {requestId:requestKey,sessionId,firstName:$("firstName").value.trim(),lastName:$("lastName").value.trim(),email:$("email").value.trim(),mobile:$("mobile").value.replace(/\D/g,""),smsConsent:$("smsConsent").checked,consentVersion:"2026-12-26-v1",property:state.property,rooms:state.rooms,roomLabel:state.roomLabel||"",items:state.items.map(id=>itemList.find(x=>x[0]===id)[2]),garage:state.garage,access:state.access,estimatedArea:estimateSpace(),unitId:state.assistance?"":state.unitId,moveDate:state.assistance?"":state.date,quoteTotal:state.quote?.total??null,quoteMonthly:state.quote?.monthly??null,catalogVersion:config.version,assistance:state.assistance};
+ return {requestId:requestKey,sessionId,firstName:$("firstName").value.trim(),lastName:$("lastName").value.trim(),email:$("email").value.trim(),mobile:$("mobile").value.replace(/\D/g,""),smsConsent:$("smsConsent").checked,consentVersion:"2026-12-26-v1",property:state.property,rooms:state.rooms,roomLabel:state.roomLabel||"",items:state.items.map(id=>itemList.find(x=>x[0]===id)[2]),garage:state.garage,access:state.access,climateAdvisoryAcknowledged:needsClimate()&&state.climateOverride&&state.access!=="Climate",estimatedArea:estimateSpace(),unitId:state.assistance?"":state.unitId,moveDate:state.assistance?"":state.date,quoteTotal:state.quote?.total??null,quoteMonthly:state.quote?.monthly??null,catalogVersion:config.version,assistance:state.assistance};
 }
 function validate(p){
  if(!p.firstName||!p.lastName)return "Please enter your first and last name.";
@@ -288,9 +433,9 @@ $("contactForm").addEventListener("submit",e=>{
   if(r?.refresh){state.quote=null;requestKey="";loadCatalog();$("formError").textContent+=" Please go back to review an updated estimate.";$("submitBtn").disabled=true;}
  }).withFailureHandler(()=>{setSending(false);$("formError").textContent="We could not confirm delivery. Tap Submit request to retry, or ask the office for assistance."}).submitRentalRequest(p);
 });
-$("doneBtn").onclick=reset;$("continueBtn").onclick=()=>{lastActivity=Date.now();idleStarted=0;$("idleModal").classList.add("hide")};$("resetBtn").onclick=reset;
+$("doneBtn").onclick=reset;$("continueBtn").onclick=()=>{lastActivity=Date.now();idleStarted=0;$("idleModal").classList.add("hide");if(!$("climateWarningModal").classList.contains("hide"))$("returnToClimate").focus();else if(!$("climateRecommendModal").classList.contains("hide"))$("keepClimate").focus()};$("resetBtn").onclick=reset;
 ["pointerdown","keydown","input"].forEach(evt=>document.addEventListener(evt,()=>{if(!idleStarted)lastActivity=Date.now()},{passive:true}));
-setInterval(()=>{if(current==="home"||sending)return;const now=Date.now();if(closingAt&&now>=closingAt){reset();return}if(current==="success")return;if(!idleStarted&&now-lastActivity>=120000){idleStarted=now;$("confirmModal").classList.add("hide");$("idleModal").classList.remove("hide")}if(idleStarted){let seconds=Math.max(0,20-Math.floor((now-idleStarted)/1000));$("idleMessage").textContent="This session will reset for your privacy in "+seconds+" seconds.";if(!seconds)reset()}},1000);
+setInterval(()=>{if(current==="home"||sending)return;const now=Date.now();if(closingAt&&now>=closingAt){reset();return}if(current==="success")return;if(!idleStarted&&now-lastActivity>=120000){idleStarted=now;$("confirmModal").classList.add("hide");$("idleModal").classList.remove("hide");$("continueBtn").focus({preventScroll:true})}if(idleStarted){let seconds=Math.max(0,20-Math.floor((now-idleStarted)/1000));$("idleMessage").textContent="This session will reset for your privacy in "+seconds+" seconds.";if(!seconds)reset()}},1000);
 setInterval(()=>{if(current==="home")loadCatalog()},300000);
 loadCatalog();
 </script>
